@@ -90,7 +90,7 @@ async function main() {
 
   console.log("🔐 Creating roles...");
 
-  const superAdminRole = await getOrCreateRole("SUPER_ADMIN");
+  const superAdminRole = await getOrCreateRole("SUPERADMIN");
   const adminRole = await getOrCreateRole("ADMIN");
 
   // =======================================================
