@@ -170,9 +170,9 @@
     id             Int                    @id @default(autoincrement()) @map("pk_id")
     locationId     Int?                   @map("pk_location_id")
     createById     Int                    @map("pk_create_by")
-    name           String?                @map("pk_name") @db.VarChar(100)
+    name           String?                @map("pk_name") @db.VarChar(300)
     tagline        String?                @map("pk_tagline") @db.VarChar(500)
-    description    String?                @map("pk_description") @db.VarChar(500)
+    description    String?                @map("pk_description") @db.VarChar(5000)
     activityType   ActivityType?          @map("pk_activity_type")
     phone          String?                @map("pk_phone") @db.VarChar(20)
     lineUrl        String?                @map("pk_line_url") @db.VarChar(255)
@@ -215,7 +215,7 @@
     title         String?  @map("as_title") @db.VarChar(150)
     description   String?  @map("as_description") @db.VarChar(500)
     startDateTime DateTime @map("as_start_datetime") @db.DateTime
-    endDateTime   DateTime @map("as_end_datetime") @db.DateTime
+    endDateTime   DateTime? @map("as_end_datetime") @db.DateTime
 
     // Relations
     activity Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
@@ -250,3 +250,4 @@
     @@index([zone])
     @@map("locations")
   }
+
